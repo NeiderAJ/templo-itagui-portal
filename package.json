@@ -1,0 +1,13 @@
+{
+  "name": "templo-itagui-portal",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Portal web m\u00f3vil del Templo de Itag\u00fc\u00ed",
+  "scripts": {
+    "build": "tsc --project tsconfig.json && node scripts/copy-build.mjs",
+    "check": "tsc --noEmit --project tsconfig.json"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3"
+  }
+}
