@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Templo de Itagüí">
+<rect width="512" height="512" rx="108" fill="#153b3b"/>
+<circle cx="256" cy="246" r="108" fill="none" stroke="#d4ac65" stroke-width="12"/>
+<path d="M256 100V169M256 323v70M110 246h70m152 0h70M153 142l50 50m106 106 50 50M359 142l-50 50M203 298l-50 50" stroke="#d4ac65" stroke-width="12" stroke-linecap="round"/>
+<path d="M256 170c-42 51-52 77 0 152 52-75 42-101 0-152Z" fill="#e8d9ab"/>
+<circle cx="256" cy="246" r="13" fill="#153b3b"/>
+</svg>
