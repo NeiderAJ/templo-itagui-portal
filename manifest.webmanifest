@@ -1,0 +1,14 @@
+{
+  "name": "Portal del Templo de Itagüí",
+  "short_name": "Templo Itagüí",
+  "description": "Actividades, anuncios y registro de asistencia del Templo",
+  "lang": "es-CO",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f2e9",
+  "theme_color": "#153b3b",
+  "icons": [
+    {"src": "./icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+  ]
+}
