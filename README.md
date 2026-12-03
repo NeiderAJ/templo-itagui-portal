@@ -1,33 +1,26 @@
-# Portal del Templo de Itagüí — primera versión móvil
+# Portal del Templo de Itagüí
 
-Portal PWA con interfaz accesible en español. Proyecto independiente de QuIzA y de Google Sheets.
+Portal web móvil para el registro de asistencias, calendario y anuncios de la comunidad.
 
-## Arquitectura
+## Estado (3 de diciembre de 2026)
 
-- **Frontend**: TypeScript compilado a JavaScript estándar, HTML/CSS sin dependencias de interfaz, compatible con GitHub Pages.
-- **Backend**: Supabase Edge Function `templo-auth`.
-- **Datos**: PostgreSQL en proyecto `Templo-Itagui` (RLS habilitado; las tablas no se exponen directamente).
-- **Autenticación**: nombre + PIN personal de 4 dígitos; las credenciales aún deben asignarse mediante un procedimiento administrativo protegido.
+- Código frontend inicial publicado en este repositorio (rama `main`).
+- Interfaz móvil, calendario, anuncios, registro y corrección de asistencias: desarrollados.
+- Supabase: proyecto independiente `Templo-Itagui` con 35 integrantes, 21 actividades de diciembre y ninguna asistencia histórica importada.
+- Backend: Edge Function `templo-auth` desplegada; aún sin pruebas de autenticación extremo a extremo.
+- **Pendiente:** aprovisionamiento seguro de PIN, primer cambio de PIN, panel de administración, pruebas integradas y habilitación de GitHub Pages.
+- **No compartir con integrantes como sistema en producción.** La aplicación todavía no puede utilizarse para ingresar con PIN.
 
-La URL del backend en `src/app.ts` es pública, **no es una clave secreta**. Nunca subir claves `service_role`, contraseñas de base de datos ni PIN en texto plano al repositorio.
+## Estructura
 
-## Estado de implementación
+- `index.html`, `styles.css`, `app.js`: frontend compilado y ejecutable en hosting estático.
+- `src/app.ts`: código fuente TypeScript.
+- `manifest.webmanifest`, `sw.js`, `icons/icon.svg`: recursos PWA.
+- `package.json`, `tsconfig.json`, `scripts/copy-build.mjs`: herramientas de compilación.
 
-- [x] Inicio de sesión visual, selección de nombres, validación de sesión y cierre de sesión.
-- [x] Calendario de actividades.
-- [x] Anuncios (si existen anuncios publicados).
-- [x] Registro y corrección individual de asistencias.
-- [x] PWA y diseño adaptable a celulares.
-- [ ] Asignación segura de PIN inicial y primer cambio obligatorio.
-- [ ] Alta del administrador del Comité y panel administrativo.
-- [ ] Prueba extremo a extremo con PIN real.
-- [ ] Configuración de GitHub Pages y piloto con miembros reales.
+## Desarrollo
 
-**No publicar el enlace para el grupo antes de completar los puntos pendientes.**
-
-## Desarrollo local
-
-Requiere Node 20+ y TypeScript 5.8.3 (versión fijada):
+Requiere Node.js 20+.
 
 ```bash
 npm install
@@ -36,34 +29,16 @@ npm run build
 python3 -m http.server 8000
 ```
 
-Abrir `http://localhost:8000/` (el navegador solo enviará solicitudes a Supabase si se añade `http://localhost:8000` en orígenes CORS permitidos). Para simular la interfaz sin acceso al backend, puede usarse la vista de demostración.
+Abrir `http://localhost:8000`. El servicio backend debe admitir el origen local correspondiente. La aplicación incluye una demostración visual que no guarda datos reales.
 
-## Publicación cuando el repositorio exista
+## Seguridad
 
-1. Crear repositorio público `templo-itagui-portal` en GitHub, sin README automático; el código no contiene datos privados.
-2. Subir **el contenido** de esta carpeta (no el ZIP como archivo). Con Git:
+La URL pública del servicio Supabase que aparece en el frontend **no es una credencial**. No guardar claves de servicio, contraseñas, PIN reales ni tokens de usuarios en el repositorio.
 
-   ```bash
-   git init
-   git add .
-   git commit -m "Primera versión del portal móvil"
-   git branch -M main
-   git remote add origin https://github.com/NeiderAJ/templo-itagui-portal.git
-   git push -u origin main
-   ```
+Las tablas de PostgreSQL tienen RLS activado y el acceso directo desde clientes anónimos/autenticados está restringido. Las operaciones del portal deben pasar por los controles del servidor. La interfaz actual guarda el token de sesión localmente: se requiere revisar este diseño y realizar pruebas antes del uso real.
 
-3. Ir a Settings → Pages → Build and deployment → Deploy from a branch → `main` → `/ (root)` → Save.
-4. El sitio estará en `https://neideraj.github.io/templo-itagui-portal/`, cuando Pages confirme la publicación. No considerar la URL activa antes de comprobarla.
-5. Probar en ventana de incógnito y en celular. Aun publicado, el registro no funcionará hasta asignar PIN.
+## Despliegue
 
-## Seguridad y privacidad
+La publicación mediante GitHub Pages queda pendiente hasta completar autenticación, seguridad y pruebas con usuarios piloto.
 
-La lista de nombres está disponible para quienes abran el formulario de ingreso. El token de sesión se guarda en el almacenamiento local del navegador; protege el dispositivo con bloqueo de pantalla. El servicio de backend controla la pertenencia de cada asistencia al integrante autenticado. Los datos de actividad no se muestran sin iniciar sesión. Los miembros no tienen acceso directo a las tablas de PostgreSQL.
-
-La sección administrativa será independiente, con acceso reforzado y roles verificados en servidor. No habrá PIN inicial universal ni asignación desde el navegador sin autorización.
-
-La versión actual del backend aún no dispone de un procedimiento seguro de alta o cambio de PIN. El portal es un prototipo funcional de interfaz y conexión, **no** un despliegue listo para miembros.
-
-## Diciembre 2026
-
-La base contiene 35 integrantes y 21 entradas del cronograma; 16 actividades contabilizables y ninguna asistencia importada de octubre o noviembre. Se debe verificar el cronograma final antes del lanzamiento, y el Comité confirmará cuáles actividades sí se realizaron.
+El Google Sheets anterior sigue funcionando de manera independiente y no se ha modificado.
